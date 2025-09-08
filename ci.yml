@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  sanity-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print tool versions (optional)
+        run: |
+          node -v || true
+          python3 --version || true
+          docker --version || true
+
+      - name: Placeholder tests
+        run: echo "Pipeline is working"
